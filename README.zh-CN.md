@@ -1,8 +1,19 @@
 # OpenEcom AI Studio
+简体中文 | [English](README.md)
 
 开源、本地优先的 AI 电商作图工作台。纯 HTML/CSS/JS，不需要后端，可选打包成单文件 Windows 桌面程序。
 
 自带 API Key 即可使用，所有数据和密钥只存在你自己的电脑上。
+
+![OpenEcom AI Studio 演示](docs/screenshots/demo.gif)
+
+<p>
+<img src="docs/screenshots/ai-image-studio.png" width="32%" alt="AI 作图">
+<img src="docs/screenshots/smart-cutout.png" width="32%" alt="一键抠图白底">
+<img src="docs/screenshots/gif-carousel.png" width="32%" alt="轮播 GIF">
+</p>
+
+**[⬇ 下载 Windows 版 exe（v1.0.0）](https://github.com/wangds9299-debug/OpenEcom-AI-Studio/releases/latest)** · 也可以直接在浏览器里运行，免安装。
 
 ## 它能做什么
 
