@@ -1,6 +1,16 @@
 # OpenEcom AI Studio
 [简体中文](README.zh-CN.md) | English
 
+![OpenEcom AI Studio demo](docs/screenshots/demo.gif)
+
+<p>
+<img src="docs/screenshots/ai-image-studio.png" width="32%" alt="AI Image Studio">
+<img src="docs/screenshots/smart-cutout.png" width="32%" alt="Smart Cutout">
+<img src="docs/screenshots/gif-carousel.png" width="32%" alt="GIF Carousel">
+</p>
+
+**[⬇ Download the Windows .exe (v1.0.0)](https://github.com/wangds9299-debug/OpenEcom-AI-Studio/releases/latest)** · or run in any browser, no install.
+
 An open-source, local-first AI creative studio and e-commerce image workbench built with zero-framework vanilla HTML/CSS/JS and an optional single-file Windows WebView2 desktop shell.
 
 Bring your own API keys (configured directly in the browser UI via `localStorage` or in `app/config.js`) and run everything locally—no backend server required.
