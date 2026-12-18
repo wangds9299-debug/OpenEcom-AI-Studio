@@ -1,4 +1,5 @@
 # OpenEcom AI Studio
+[简体中文](README.zh-CN.md) | English
 
 An open-source, local-first AI creative studio and e-commerce image workbench built with zero-framework vanilla HTML/CSS/JS and an optional single-file Windows WebView2 desktop shell.
 
