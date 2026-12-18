@@ -1,0 +1,17 @@
+# Local overrides & secrets
+app/config.local.js
+.env
+.env.*
+
+# Build outputs & binaries
+dist/
+*.exe
+*.zip
+
+# Temporary / staging / OS files
+_stage/
+.DS_Store
+Thumbs.db
+*.bak
+*.log
+node_modules/

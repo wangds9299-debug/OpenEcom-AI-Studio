@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+<title>OpenEcom AI Studio · User Guide</title>
+<link rel="icon" href="app.ico" type="image/x-icon">
+<script>
+(function(){
+  if (window.__studioZoomLocked) return;
+  window.__studioZoomLocked = true;
+  window.addEventListener('wheel', function(e){
+    if (e.ctrlKey || e.metaKey) e.preventDefault();
+  }, { passive: false, capture: true });
+  window.addEventListener('keydown', function(e){
+    if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+      var k = e.key, c = e.code, kc = e.keyCode || e.which;
+      if (k === '+' || k === '=' || k === '-' || k === '_' || k === '0' ||
+          c === 'Equal' || c === 'Minus' || c === 'Digit0' ||
+          c === 'NumpadAdd' || c === 'NumpadSubtract' || c === 'Numpad0' ||
+          kc === 187 || kc === 189 || kc === 48 || kc === 107 || kc === 109 || kc === 96) {
+        e.preventDefault();
+      }
+    }
+  }, true);
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function(ev){
+    window.addEventListener(ev, function(e){ e.preventDefault(); }, { passive: false, capture: true });
+  });
+})();
+</script>
+<style>
+:root{--ink:#252125;--quiet:#69626b;--line:#e8e1e5;--page:#f9f6f5;--paper:#fff;--tint:#fdf0f2;--red:#b4001e;--red-dark:#8c0018;--soft:#f5f0f1;--warm:#f3ebe4;--shadow:0 10px 30px rgba(67,29,43,.06);color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px;touch-action:pan-x pan-y}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none;touch-action:pan-x pan-y}
+a{color:var(--red-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:4px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(26px,3.6vw,40px);line-height:1.2;letter-spacing:-.03em}
+h2{font-size:21px;line-height:1.35;letter-spacing:-.015em}
+h3{font-size:14px;line-height:1.5}
+p{margin-top:6px}
+ul,ol{padding-left:20px;margin:8px 0 0}
+li+li{margin-top:6px}
+strong{font-weight:700}
+.wrap{display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;max-width:1240px;padding:20px 24px 60px;margin:auto}
+.toc{position:sticky;top:18px;align-self:start;max-height:calc(100dvh - 36px);overflow-y:auto;padding:16px 14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;scrollbar-width:thin}
+.toc-brand{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:700}
+.brand-mark{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--red);border-radius:8px;color:#fff;font-size:10.5px;font-weight:800}
+.toc p{color:var(--quiet);font-size:10.5px;font-weight:700;margin:12px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.toc a{display:block;padding:3.5px 7px;color:var(--ink);font-size:12.5px;border-radius:6px;transition:all .12s}
+.toc a:hover{background:var(--tint);color:var(--red);text-decoration:none}
+main{min-width:0}
+.hero{position:relative;overflow:hidden;padding:28px 30px;background:linear-gradient(124deg,#fff 15%,#faebec 100%);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;right:-90px;top:-140px;width:320px;height:320px;border:1px solid #e5c6c9;border-radius:50%;box-shadow:0 0 0 24px #fae3e5,0 0 0 25px #ebced1;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.kicker,.eyebrow{color:var(--red);font-size:11px;font-weight:800;letter-spacing:.1em;margin-bottom:6px;text-transform:uppercase}
+.hero p{max-width:660px;color:var(--quiet);font-size:13.5px;margin:10px 0 16px}
+.jump{display:flex;gap:7px;flex-wrap:wrap}
+.jump a{padding:4px 10px;font-size:11.5px;border:1px solid #e5c6ca;background:#fff;border-radius:999px;color:var(--ink);transition:all .12s}
+.jump a:hover{background:var(--tint);color:var(--red);border-color:var(--red);text-decoration:none}
+.section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:16px;scroll-margin-top:16px}
+.desc{color:var(--quiet);font-size:13px}
+.section .path{display:inline-block;background:var(--soft);border-radius:6px;padding:2px 8px;color:var(--quiet);font-size:11.5px;margin-top:8px}
+.section h3{margin-top:12px}
+.section ol>li::marker{color:var(--red);font-weight:800}
+.note{margin-top:10px;background:var(--tint);border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:8px 12px;font-size:12.5px}
+.note b{color:var(--red-dark)}
+.summary-table{width:100%;border-collapse:collapse;margin-top:9px;font-size:12.5px}
+.summary-table th,.summary-table td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.summary-table th{color:var(--red-dark);background:var(--tint);font-weight:700}
+.summary-table td:first-child{width:24%;font-weight:700}
+kbd{font:10.5px/1.4 "Segoe UI",sans-serif;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 4px;white-space:nowrap}
+code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+.back{margin-top:14px;text-align:right;font-size:11.5px}
+@media(max-width:960px){.wrap{grid-template-columns:160px minmax(0,1fr);gap:12px;padding:14px}.section{padding:16px}.hero{padding:20px}.toc{padding:10px}}
+@media(max-width:700px){.wrap{display:block;padding:10px}.toc{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:3px 5px;margin-bottom:8px}.toc-brand{flex-basis:100%;margin-bottom:4px}.toc p{display:none}.toc a{padding:2px 5px;background:var(--soft);font-size:11px}.section{padding:14px}.hero{padding:16px}}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+  <nav class="toc" aria-label="Guide Contents">
+    <div class="toc-brand"><span class="brand-mark">OE</span>User Guide</div>
+    <p>Getting Started</p>
+    <a href="#start">Quick Start &amp; API Keys</a>
+    <a href="#home">Home Dashboard</a>
+    <a href="#assistant">AI Assistant</a>
+    <a href="#works">My Creations</a>
+    <p>AI Creation</p>
+    <a href="#image">AI Image Studio</a>
+    <a href="#video">Product Video</a>
+    <a href="#inpaint">Inpainting</a>
+    <a href="#outpaint">Outpainting</a>
+    <p>Image Tools</p>
+    <a href="#ecomm">Cutout / Compress / Slicer</a>
+    <a href="#carousel">GIF Carousel</a>
+    <a href="#crop">Image Crop</a>
+    <a href="#scale">Resize &amp; Scale</a>
+    <a href="#gif">GIF Studio</a>
+    <a href="#color">Color Grading</a>
+    <p>Detection &amp; System</p>
+    <a href="#aidetect">AI Image Detector</a>
+    <a href="#settings">Preferences &amp; Troubleshooting</a>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="kicker">OPENECOM AI STUDIO · V1.0</div>
+      <h1>OpenEcom AI Studio Guide</h1>
+      <p>An open-source AI design and e-commerce production workbench. Configure your own API keys once and generate product images, videos, cutouts, slices, and GIFs locally.</p>
+      <div class="jump">
+        <a href="#start">API Setup</a>
+        <a href="#assistant">AI Assistant</a>
+        <a href="#image">AI Image</a>
+        <a href="#video">Product Video</a>
+        <a href="#ecomm">Cutout &amp; Slicer</a>
+        <a href="#aidetect">AI Detector</a>
+        <a href="#settings">Preferences</a>
+      </div>
+    </header>
+
+    <section class="section" id="start">
+      <div class="eyebrow">Getting Started</div>
+      <h2>Quick Start &amp; API Keys</h2>
+      <p class="desc">Run directly in any Chromium browser or build the optional Windows WebView2 single-file desktop client.</p>
+      <div class="path">Bottom-left Profile Menu → API Settings</div>
+      <ol>
+        <li><b>Configure API Keys</b>: Click the bottom-left profile button and open <b>API Settings</b> (or edit <code>app/config.js</code>). Keys saved in the UI are stored only in your browser's <code>localStorage</code> and never leave your machine except when calling your selected API endpoints.</li>
+        <li><b>Grsai Key (Primary)</b>: Powers AI Image Generation, Wan 3.0 &amp; HappyWan Video, AI Cutout, Inpainting, Outpainting, and the AI Assistant. Choose Global (<code>https://grsaiapi.com</code>) or China Mainland (<code>https://grsai.dakka.com.cn</code>).</li>
+        <li><b>Optional Keys</b>: Add an ImgBB key or custom multipart upload URL to upload local reference images; add an SCAPI key for Kling Omni video; add Sightengine credentials inside the AI Image Detector panel.</li>
+      </ol>
+      <div class="note"><b>Shortcuts</b>: Press <kbd>Ctrl + K</kbd> to return Home; <kbd>Ctrl + Enter</kbd> to submit a generation; <kbd>Ctrl + Shift + B</kbd> to toggle the side dock.</div>
+    </section>
+
+    <section class="section" id="home">
+      <div class="eyebrow">Getting Started</div>
+      <h2>Home Dashboard</h2>
+      <p class="desc">One-click access to all AI workflows, local image utilities, drag-and-drop image routing, and recent outputs.</p>
+      <div class="path">Sidebar → Home (Ctrl + K)</div>
+      <ol>
+        <li><b>Tool Hub</b>: Launch AI Creation or local Image Processing tools with a single click.</li>
+        <li><b>Drop or Paste to Route</b>: Drop or <kbd>Ctrl + V</kbd> paste any image into the quick dropzone to send it straight into Inpainting, Outpainting, AI Image Reference, Video First Frame, Crop, Resize, Color Grading, GIF Studio, or AI Detection.</li>
+        <li><b>Recent Creations</b>: Filter recent images and videos at a glance or click <b>All</b> to open the full gallery.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="assistant">
+      <div class="eyebrow">Getting Started</div>
+      <h2>AI Assistant</h2>
+      <p class="desc">Multimodal chat assistant for image-to-prompt reverse engineering, e-commerce copywriting, and visual QA.</p>
+      <div class="path">Sidebar → AI Assistant</div>
+      <ol>
+        <li><b>Image to Prompt</b>: Upload or paste (<kbd>Ctrl + V</kbd>) a product reference photo to extract detailed composition, lighting, material, and consistency prompts.</li>
+        <li><b>Listing Copy &amp; Visual QA</b>: Draft product headlines, bullet points, or inspect generated images for artifacts before running Inpainting.</li>
+        <li><b>Send Directly to Studio</b>: Copy any response or click <b>Send to AI Image</b> / <b>Send to Video</b> to populate the composer immediately.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="works">
+      <div class="eyebrow">Getting Started</div>
+      <h2>My Creations</h2>
+      <p class="desc">Unified gallery for generated images and videos with local persistent IndexedDB caching and prompt search.</p>
+      <div class="path">Sidebar → My Creations</div>
+      <ol>
+        <li><b>Filter &amp; Search</b>: Filter by All / Images / Videos or search prompts in real time.</li>
+        <li><b>Local Persistent Cache</b>: Generated images are automatically cached locally so results stay available even after provider temporary CDN links expire.</li>
+        <li><b>Quick Actions</b>: Hover over any card to download original files, locate the original task, or regenerate with identical settings.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="image">
+      <div class="eyebrow">AI Creation</div>
+      <h2>AI Image Studio</h2>
+      <p class="desc">Concurrent multi-task generation supporting NanoBanana 3 / 2.1 and GPT-Image 2.5 / 2.6 with transparent PNGs, layer splitting, and lossless reference upload.</p>
+      <div class="path">Sidebar → AI Creation → AI Image</div>
+      <ol>
+        <li><b>Lossless Reference Upload</b>: Upload up to 14 reference images (up to 25 MB each). Compliant JPG / PNG / WebP files within 10 MB and 4096 px are uploaded bit-for-bit without re-compression; oversized images fall back cleanly. Type <code>@</code> to reference uploaded images inline.</li>
+        <li><b>Reference Image Presets</b>: Save frequently used product cutouts and packaging assets in local IndexedDB presets for instant one-click insertion across Image, Video, and Inpainting.</li>
+        <li><b>All-in-One Parameter Pill</b>: Click the aspect/resolution pill (e.g. <code>Auto · 4K</code>) to pick ratio, resolution (1K / 2K / 4K), and quality tier in one popover.</li>
+        <li><b>Adaptive Side Dock</b>: Drag the divider to widen the History, Reference Presets, and Prompt Library dock; the history masonry automatically adapts column count.</li>
+      </ol>
+      <table class="summary-table">
+        <thead><tr><th>Model Family</th><th>Highlights &amp; Capabilities</th></tr></thead>
+        <tbody>
+          <tr><td>NanoBanana 3</td><td>Flagship engine supporting 1K/2K/4K, ultra-wide/tall ratios (1:4, 4:1, 1:8, 8:1), native transparent backgrounds, and multi-layer decomposition.</td></tr>
+          <tr><td>NanoBanana 2.1</td><td>Fast, reliable generation with 1K/2K/4K and extended aspect ratios.</td></tr>
+          <tr><td>GPT-Image Series</td><td>Photorealistic detail and accurate text rendering with 5 quality levels and transparency toggle; GPT-Image 2.6 also supports direct GIF output.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="video">
+      <div class="eyebrow">AI Creation</div>
+      <h2>Product Video</h2>
+      <p class="desc">Supports Kling Omni, Wan 3.0, and HappyWan with First/Last Frame interpolation and multi-asset Reference Mode.</p>
+      <div class="path">Sidebar → AI Creation → Product Video</div>
+      <ol>
+        <li><b>First / Last Frame Mode</b>: Supply a first frame for image-to-video, pair with a last frame to lock start and end compositions, or omit images for pure text-to-video.</li>
+        <li><b>Reference Assets Mode</b>: Kling Omni supports up to 10 reference images + 1 reference video (auto-muted); Wan 3.0 supports up to 10 images, 5 audio clips (&le;15s), and 5 MP4 videos (&le;15s total); HappyWan supports up to 50 images, 10 audio clips (&le;45s), and 10 MP4 videos (&le;45s total).</li>
+        <li><b>Duration &amp; Resolution</b>: Choose 480P / 720P / 1080P / 4K and adjust duration between 2 and 45 seconds depending on the selected model.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="inpaint">
+      <div class="eyebrow">AI Creation</div>
+      <h2>Inpainting (Local Edit)</h2>
+      <p class="desc">Drag a selection box over any region to repaint locally, automatically blended back onto the original image with undo history.</p>
+      <div class="path">Sidebar → AI Creation → Inpainting</div>
+      <ol>
+        <li><b>Select Region</b>: Upload an image and draw a box around the region to edit (keep <b>Smart Lighting Blend</b> enabled for seamless transitions).</li>
+        <li><b>Describe Edit</b>: Enter instructions or pick quick templates (Edit Text / Remove Object / Change Material / Replace Item), optionally add reference images, and run.</li>
+        <li><b>Refine &amp; Export</b>: Use the edge eraser to fine-tune seams, continue editing other regions sequentially, or export the full-resolution composite.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="outpaint">
+      <div class="eyebrow">AI Creation</div>
+      <h2>Outpainting (Canvas Expand)</h2>
+      <p class="desc">Position and scale your source image inside a target aspect canvas and let AI seamlessly extend the surrounding scene.</p>
+      <div class="path">Sidebar → AI Creation → Outpainting</div>
+      <ol>
+        <li>Upload a source image and choose the target canvas aspect ratio (1:1, 3:4, 4:3, 16:9, etc.).</li>
+        <li>Drag to position and scroll or slide to scale your subject within the expanded frame.</li>
+        <li>Keep <b>Lock Original Region</b> enabled to preserve pixel-exact product details, add optional background instructions, and click <b>Start Outpaint</b>.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="ecomm">
+      <div class="eyebrow">Image Tools</div>
+      <h2>Smart Cutout / Batch Compressor / Long-Image Slicer</h2>
+      <p class="desc">Production-ready e-commerce finishing utilities running locally (plus optional AI cutout).</p>
+      <div class="path">Sidebar → Image Tools → Smart Cutout / Batch Compress / Long Slicer</div>
+      <ol>
+        <li><b>Smart Cutout &amp; White-BG Main Image</b>: Switch between AI complex-background cutout and instant free local solid-color removal; preview transparent PNG or solid white/custom backgrounds in 800&times;800 / 1000&times;1000 / 1200&times;1200 with automatic centering and optional soft contact shadow, or save straight to Reference Presets.</li>
+        <li><b>Batch Compressor</b>: Pick a target file size (300 KB / 500 KB / 1 MB / 2 MB or custom), drop a batch of images for automatic binary-search quality optimization, and export all as a ZIP archive.</li>
+        <li><b>Long-Image Slicer</b>: Slice tall product detail pages to target widths (790 / 800 px or original) by fixed height or equal parts; drag red cut lines interactively to avoid splitting text, click to add cuts, double-click to remove, and download as ZIP.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="carousel">
+      <div class="eyebrow">Image Tools</div>
+      <h2>GIF Carousel Maker</h2>
+      <p class="desc">Combine 2–9 product images into looping animated GIFs with 7 transition styles and real-time canvas preview.</p>
+      <div class="path">Sidebar → Image Tools → GIF Carousel</div>
+      <ol>
+        <li>Test transitions immediately with built-in demo slides, or drop 2–9 product images.</li>
+        <li>Choose full-bleed motion (Slide / Dissolve / Ken Burns) or card carousels (Cascade / Stack / Flow / Caption), tune hold duration, FPS, and canvas size.</li>
+        <li>Click <b>Export GIF</b> to encode and save completely offline in your browser.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="crop">
+      <div class="eyebrow">Image Tools</div>
+      <h2>Image Crop</h2>
+      <p class="desc">Freeform or aspect-locked cropping with common e-commerce presets and full-quality export.</p>
+      <div class="path">Sidebar → Image Tools → Image Crop</div>
+      <ol>
+        <li>Upload an image and select freeform or preset ratios (1:1, 3:4, 4:3, 16:9, etc.).</li>
+        <li>Adjust the crop frame and output dimensions, then click <b>Crop &amp; Download</b>.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="scale">
+      <div class="eyebrow">Image Tools</div>
+      <h2>Resize &amp; Scale</h2>
+      <p class="desc">High-quality proportional resizing with quick marketplace width presets.</p>
+      <div class="path">Sidebar → Image Tools → Resize &amp; Scale</div>
+      <ol>
+        <li>Upload an image and enter a target width or height; the other dimension updates proportionally.</li>
+        <li>Use quick presets (790, 800, 1080, 1920 px), optionally fill transparent areas with white, and export.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="gif">
+      <div class="eyebrow">Image Tools</div>
+      <h2>GIF Studio</h2>
+      <p class="desc">Built-in pure-JS GIF decoder and encoder: delete frames, drop frames while preserving speed, compress file size, or extract static frames.</p>
+      <div class="path">Sidebar → Image Tools → GIF Studio</div>
+      <ol>
+        <li>Upload any GIF to inspect dimensions, frame count, and size; delete unwanted frames via the frame close button, toolbar, or <kbd>Delete</kbd> (<kbd>Ctrl + Z</kbd> to undo).</li>
+        <li><b>Compress</b>: Tune color quantization, resize scale, and frame decimation while keeping original playback tempo.</li>
+        <li><b>Extract Frames</b>: Save the active frame as PNG or export all frames in a ZIP bundle.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="color">
+      <div class="eyebrow">Image Tools</div>
+      <h2>Color Grading</h2>
+      <p class="desc">Local non-destructive color grading with RGB/channel tone curves, white balance, sharpening, and full-resolution export.</p>
+      <div class="path">Sidebar → Image Tools → Color Grading</div>
+      <ol>
+        <li>Adjust exposure, contrast, saturation, temperature, tint, and RGB/R/G/B tone curves.</li>
+        <li>Hold <b>Compare Original</b> for instant before/after preview and export at original resolution as JPG or PNG.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="aidetect">
+      <div class="eyebrow">Detection &amp; System</div>
+      <h2>AI Image Detector</h2>
+      <p class="desc">Local C2PA/EXIF metadata inspection combined with Sightengine GenAI visual detection.</p>
+      <div class="path">Sidebar → Detection → AI Detector</div>
+      <ol>
+        <li><b>Local Metadata Scan</b>: Automatically inspects image headers for C2PA / IPTC / PNG diffusion provenance markers offline.</li>
+        <li><b>Sightengine GenAI API</b>: Enter your own Sightengine <b>API User</b> and <b>API Secret</b> in the left sidebar card (stored locally in <code>localStorage</code>) to score AI generation probability from 0% to 100%.</li>
+        <li><b>Follow-up Workflows</b>: Copy the formatted report or route the image directly to Inpainting, Outpainting, or Color Grading.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="settings">
+      <div class="eyebrow">Detection &amp; System</div>
+      <h2>Preferences &amp; Troubleshooting</h2>
+      <p class="desc">Manage API keys, completion alerts, system tray global hotkey, local cache, and personal asset backups.</p>
+      <div class="path">Bottom-left Profile Menu → Preferences</div>
+      <ol>
+        <li><b>API Settings</b>: Configure Grsai, SCAPI, ImgBB, or custom upload endpoints directly in the modal.</li>
+        <li><b>Notifications &amp; Global Hotkey</b>: Toggle completion chime and tab title flash. In the Windows desktop build, closing minimizes to system tray and <kbd>Ctrl + Alt + Q</kbd> toggles the window globally.</li>
+        <li><b>Backup &amp; Restore (ZIP)</b>: Export all local Reference Image Presets, custom categories, custom prompt presets, and preferences into one ZIP archive to migrate across machines.</li>
+      </ol>
+      <table class="summary-table">
+        <thead><tr><th>Issue</th><th>Solution</th></tr></thead>
+        <tbody>
+          <tr><td>Generation fails with 401 / missing key</td><td>Open <b>Profile Menu → API Settings</b>, paste your Grsai API key, select the appropriate endpoint (Global vs China), and click <b>Save &amp; Reload</b>.</td></tr>
+          <tr><td>Reference image upload fails</td><td>Reference images require an image host so cloud models can fetch them. Configure an <b>ImgBB API Key</b> or a custom multipart upload URL in <b>API Settings</b>.</td></tr>
+          <tr><td>Video audio disabled</td><td>Kling Omni automatically disables generated audio when a reference video URL is supplied; clear the reference video field to restore audio.</td></tr>
+          <tr><td>Old images show expired</td><td>Generated images are automatically stored in local IndexedDB cache; if browser storage was cleared, download outputs promptly to disk.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="back"><a href="#top">Back to Top &uarr;</a></p>
+  </main>
+</div>
+</body>
+</html>
