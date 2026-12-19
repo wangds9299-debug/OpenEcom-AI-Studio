@@ -66,3 +66,7 @@ python -m http.server 8080 --directory app
 ## 许可
 
 MIT。觉得有用的话点个 Star ⭐，欢迎提 Issue 和 PR。
+
+## 相关项目
+
+- [fit-to-kb](https://github.com/wangds9299-debug/fit-to-kb)：从 OpenEcom 批量压缩功能抽出的零依赖库，把图片压到指定 KB 以内并保持最高画质。[在线演示](https://wangds9299-debug.github.io/fit-to-kb/)
