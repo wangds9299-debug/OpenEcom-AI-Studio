@@ -120,3 +120,7 @@ OpenEcom-AI-Studio/
 ## License
 
 Released under the [MIT License](LICENSE).
+
+## Related
+
+- [fit-to-kb](https://github.com/wangds9299-debug/fit-to-kb) — the zero-dependency "compress an image to under N KB" library extracted from OpenEcom's batch compressor. [Live demo](https://wangds9299-debug.github.io/fit-to-kb/).
