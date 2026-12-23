@@ -1,4 +1,6 @@
 # OpenEcom AI Studio
+
+**Live demo:** https://wangds9299-debug.github.io/OpenEcom-AI-Studio/ (runs entirely in your browser; API keys stay in localStorage)
 [简体中文](README.zh-CN.md) | English
 
 ![OpenEcom AI Studio demo](docs/screenshots/demo.gif)
