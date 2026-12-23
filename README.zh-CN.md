@@ -1,4 +1,6 @@
 # OpenEcom AI Studio
+
+**在线演示：** https://wangds9299-debug.github.io/OpenEcom-AI-Studio/（纯浏览器运行，Key 只存在本地）
 简体中文 | [English](README.md)
 
 开源、本地优先的 AI 电商作图工作台。纯 HTML/CSS/JS，不需要后端，可选打包成单文件 Windows 桌面程序。
